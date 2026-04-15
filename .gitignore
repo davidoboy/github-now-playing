@@ -1,0 +1,25 @@
+node_modules/
+output/
+bin/
+.vercel
+.worktrees/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+.history/
+.claude/
+*.swp
+*.log
+
+# Swift / Xcode build artifacts
+.build/
+*.dSYM/
+
+# Env — never commit real values. Share template via .env.example.
+.env
+.env.*
+!.env.example

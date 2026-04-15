@@ -1,0 +1,6 @@
+agent/
+scripts/
+output/
+/tmp/
+.DS_Store
+*.log

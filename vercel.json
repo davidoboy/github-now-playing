@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/now-playing.svg", "destination": "/api/now-playing" }
+  ]
+}

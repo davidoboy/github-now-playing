@@ -1,0 +1,21 @@
+{
+  "name": "github-now-playing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local agent that reads currently-playing Apple Music track (Music.app only) and serves a live SVG card via Vercel.",
+  "scripts": {
+    "update": "node scripts/update.js",
+    "install-agent": "bash agent/install.sh",
+    "uninstall-agent": "bash agent/uninstall.sh",
+    "tail-logs": "tail -f /tmp/applemusic-profile.log /tmp/applemusic-profile.err",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@vercel/blob": "^1.0.0",
+    "@vercel/node": "^3.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.user.applemusic-profile</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__ROOT__/bin/music-watcher</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>WATCHER_ROOT</key>
+    <string>__ROOT__</string>
+    <key>NODE_BIN</key>
+    <string>__NODE__</string>
+__EXTRA_ENV__
+  </dict>
+  <key>KeepAlive</key>
+  <true/>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/tmp/applemusic-profile.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/applemusic-profile.err</string>
+  <key>WorkingDirectory</key>
+  <string>__ROOT__</string>
+</dict>
+</plist>
