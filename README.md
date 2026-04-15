@@ -6,8 +6,6 @@ Reads **Music.app only**. Not Spotify, not browser tabs, not the system-wide Now
 
 ![preview](docs/preview.svg)
 
-(The preview above is the idle state. When a track is playing it shows artwork, title, artist, album, and a small animated visualizer.)
-
 ## How it works
 
 Two halves that meet at `/api/push`:

@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="404" height="114" viewBox="0 0 404 114" role="img" aria-label="Apple Music: not playing">
+<svg xmlns="http://www.w3.org/2000/svg" width="404" height="114" viewBox="0 0 404 114" role="img" aria-label="Now playing on Apple Music: The Less I Know the Better by Tame Impala">
+  <defs>
+    <clipPath id="artClip"><rect x="8" y="8" width="98" height="98" rx="12"/></clipPath>
+    
+    <clipPath id="clip-title"><rect x="122" y="14" width="260" height="22"/></clipPath>
+    <clipPath id="clip-artist"><rect x="122" y="36" width="260" height="18"/></clipPath>
+    <clipPath id="clip-album"><rect x="122" y="54" width="260" height="16"/></clipPath>
+  </defs>
   <style>
     .card { fill: #16161a; stroke: #26262b; }
     
@@ -6,13 +13,24 @@
     .artist { fill: #c8c8cf; font: 500 13px -apple-system, "SF Pro Text", system-ui, sans-serif; }
     .album { fill: #8a8a92; font: 400 12px -apple-system, "SF Pro Text", system-ui, sans-serif; }
     .meta { fill: #8a8a92; font: 500 12px -apple-system, "SF Pro Text", system-ui, sans-serif; }
+    .vb {
+      fill: #fa233b;
+      transform-origin: center bottom;
+      transform-box: fill-box;
+      animation-iteration-count: infinite;
+      animation-timing-function: ease-in-out;
+    }
+    .vb-s { animation-name: vb-s; }
+    .vb-m { animation-name: vb-m; }
+    .vb-l { animation-name: vb-l; }
+    @keyframes vb-s { 0%, 100% { transform: scaleY(0.08); } 50% { transform: scaleY(0.45); } }
+    @keyframes vb-m { 0%, 100% { transform: scaleY(0.12); } 50% { transform: scaleY(0.75); } }
+    @keyframes vb-l { 0%, 100% { transform: scaleY(0.18); } 50% { transform: scaleY(1); } }
   </style>
   <rect class="card" x="0" y="0" width="404" height="114" rx="16"/>
-  <g opacity="0.65">
-    <rect x="8" y="8" width="98" height="98" rx="12" fill="#1a1a1f"/>
-    <circle cx="57" cy="57" r="41" fill="#26262d"/>
-    <circle cx="57" cy="57" r="14" fill="#16161a"/>
-  </g>
-  <text class="title" x="122" y="50">Not playing</text>
-  <text class="album" x="122" y="70">Apple Music is idle</text>
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAiIGhlaWdodD0iMjUwIiB2aWV3Qm94PSIwIDAgMjUwIDI1MCI+CiAgICA8ZGVmcz4KICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY1ZTNhIi8+CiAgICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNmYTIzM2IiLz4KICAgICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YTFlOGEiLz4KICAgICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDwvZGVmcz4KICAgIDxyZWN0IHdpZHRoPSIyNTAiIGhlaWdodD0iMjUwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8Y2lyY2xlIGN4PSIxMjUiIGN5PSIxMjUiIHI9IjYwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjEyIi8+CiAgICA8Y2lyY2xlIGN4PSIxMjUiIGN5PSIxMjUiIHI9IjIyIiBmaWxsPSIjMGIwYjBkIi8+CiAgPC9zdmc+" x="8" y="8" width="98" height="98" preserveAspectRatio="xMidYMid slice" clip-path="url(#artClip)" opacity="1"/>
+  <text class="title" x="122" y="30">The Less I Know the Better</text>
+  <text class="artist" x="122" y="50">Tame Impala</text>
+  <text class="album" x="122" y="67">Currents</text>
+  <rect class="vb vb-s" x="122.00" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.55s;animation-delay:0.00s"/><rect class="vb vb-m" x="128.59" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.03s;animation-delay:-0.18s"/><rect class="vb vb-l" x="135.18" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.63s;animation-delay:-0.36s"/><rect class="vb vb-s" x="141.77" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.11s;animation-delay:-0.54s"/><rect class="vb vb-m" x="148.36" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.71s;animation-delay:-0.72s"/><rect class="vb vb-l" x="154.95" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.19s;animation-delay:-0.90s"/><rect class="vb vb-s" x="161.54" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.79s;animation-delay:-1.08s"/><rect class="vb vb-m" x="168.13" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.27s;animation-delay:-1.26s"/><rect class="vb vb-l" x="174.72" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.87s;animation-delay:-1.44s"/><rect class="vb vb-s" x="181.31" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.35s;animation-delay:-0.09s"/><rect class="vb vb-m" x="187.90" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.95s;animation-delay:-0.27s"/><rect class="vb vb-l" x="194.49" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.55s;animation-delay:-0.45s"/><rect class="vb vb-s" x="201.08" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.03s;animation-delay:-0.63s"/><rect class="vb vb-m" x="207.67" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.63s;animation-delay:-0.81s"/><rect class="vb vb-l" x="214.26" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.11s;animation-delay:-0.99s"/><rect class="vb vb-s" x="220.85" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.71s;animation-delay:-1.17s"/><rect class="vb vb-m" x="227.44" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.19s;animation-delay:-1.35s"/><rect class="vb vb-l" x="234.03" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.79s;animation-delay:0.00s"/><rect class="vb vb-s" x="240.62" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.27s;animation-delay:-0.18s"/><rect class="vb vb-m" x="247.21" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.87s;animation-delay:-0.36s"/><rect class="vb vb-l" x="253.79" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.35s;animation-delay:-0.54s"/><rect class="vb vb-s" x="260.38" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.95s;animation-delay:-0.72s"/><rect class="vb vb-m" x="266.97" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.55s;animation-delay:-0.90s"/><rect class="vb vb-l" x="273.56" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.03s;animation-delay:-1.08s"/><rect class="vb vb-s" x="280.15" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.63s;animation-delay:-1.26s"/><rect class="vb vb-m" x="286.74" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.11s;animation-delay:-1.44s"/><rect class="vb vb-l" x="293.33" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.71s;animation-delay:-0.09s"/><rect class="vb vb-s" x="299.92" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.19s;animation-delay:-0.27s"/><rect class="vb vb-m" x="306.51" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.79s;animation-delay:-0.45s"/><rect class="vb vb-l" x="313.10" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.27s;animation-delay:-0.63s"/><rect class="vb vb-s" x="319.69" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.87s;animation-delay:-0.81s"/><rect class="vb vb-m" x="326.28" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.35s;animation-delay:-0.99s"/><rect class="vb vb-l" x="332.87" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.95s;animation-delay:-1.17s"/><rect class="vb vb-s" x="339.46" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.55s;animation-delay:-1.35s"/><rect class="vb vb-m" x="346.05" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.03s;animation-delay:0.00s"/><rect class="vb vb-l" x="352.64" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.63s;animation-delay:-0.18s"/><rect class="vb vb-s" x="359.23" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.11s;animation-delay:-0.36s"/><rect class="vb vb-m" x="365.82" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.71s;animation-delay:-0.54s"/><rect class="vb vb-l" x="372.41" y="78" width="3" height="24" rx="1.5" style="animation-duration:1.19s;animation-delay:-0.72s"/><rect class="vb vb-s" x="379.00" y="78" width="3" height="24" rx="1.5" style="animation-duration:0.79s;animation-delay:-0.90s"/>
 </svg>
