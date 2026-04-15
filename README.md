@@ -77,8 +77,6 @@ Stops the watcher and removes the plist. The compiled binary in `bin/` and the `
 - SVG is usually 20–30 KB per track. Artwork is downscaled to 250px JPEG. The push endpoint rejects anything over 500 KB.
 - Artwork is inlined as a `data:` URI so the SVG renders standalone on GitHub (external resources get stripped).
 
-Spotify, YouTube Music, and a cross-platform watcher are not on the roadmap right now. If you want them, fork away.
-
 ## Troubleshooting
 
 Tail the agent logs:
