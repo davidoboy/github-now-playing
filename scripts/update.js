@@ -5,12 +5,13 @@
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
-const { renderCard, renderIdle } = require("./render-svg.js");
+const { renderCard, renderIdle, renderLastPlayed } = require("./render-svg.js");
 /** @typedef {import("./render-svg.js").Track} Track */
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT_DIR = path.join(ROOT, "output");
 const OUT_FILE = path.join(OUT_DIR, "now-playing.svg");
+const LAST_PLAYED_FILE = path.join(OUT_DIR, "last-played.json");
 const ART_TMP = "/tmp/am-profile-artwork.dat";
 const ART_SMALL = "/tmp/am-profile-artwork.jpg";
 const TRACK_SCRIPT = path.join(__dirname, "fetch-track.applescript");
@@ -76,6 +77,20 @@ async function maybePushEndpoint(svg) {
   }
 }
 
+function saveLastPlayed(track) {
+  try {
+    fs.writeFileSync(LAST_PLAYED_FILE, JSON.stringify({ ...track, at: Date.now() }));
+  } catch {}
+}
+
+function loadLastPlayed() {
+  try {
+    return JSON.parse(fs.readFileSync(LAST_PLAYED_FILE, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
   let raw;
   try {
@@ -87,19 +102,17 @@ async function main() {
 
   let svg;
   if (raw === "idle" || raw === "") {
-    svg = renderIdle();
+    const last = loadLastPlayed();
+    svg = last ? renderLastPlayed(last) : renderIdle();
   } else {
     const parts = raw.split("\t");
     if (parts.length < 3) {
       svg = renderIdle();
     } else {
       const [name, artist, album] = parts;
-      svg = renderCard({
-        name,
-        artist,
-        album,
-        artworkDataUri: loadArtwork(),
-      });
+      const track = { name, artist, album, artworkDataUri: loadArtwork() };
+      saveLastPlayed(track);
+      svg = renderCard(track);
     }
   }
 
