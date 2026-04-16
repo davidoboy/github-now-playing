@@ -1,8 +1,8 @@
 # github-now-playing
 
-An SVG card of the track I'm currently playing in Apple Music, embedded on my GitHub profile. Updates within about 2 seconds of a track change and sits at ~0 CPU when nothing is playing.
+An SVG card of the currently playing track in Apple Music, for embedding on GitHub profile. Updates within about 2 seconds of a track change and sits at ~0 CPU when nothing is playing.
 
-Reads **Music.app only**. Not Spotify, not browser tabs, not the system-wide Now Playing.
+Reads Apple Music only.
 
 ![preview](docs/preview.svg)
 
@@ -12,8 +12,6 @@ Two halves that meet at `/api/push`:
 
 - A **local macOS agent** subscribes to Music.app's `com.apple.Music.playerInfo` distributed notification. On each change it reads the track via AppleScript, pulls artwork with `sips`, builds an SVG, and POSTs it to the Vercel deployment. Runs under launchd, sleeps on mach-port IPC when idle.
 - A **Vercel app** accepts the POST, stores the SVG in Vercel Blob, and serves it back from `/now-playing.svg` with a 1-second cache.
-
-The Mac is the source of truth. Vercel just holds the latest SVG so it can be embedded anywhere.
 
 ## Put it on your profile
 
