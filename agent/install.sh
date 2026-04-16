@@ -33,6 +33,26 @@ TARGET="$TARGET_DIR/${LABEL}.plist"
 
 mkdir -p "$TARGET_DIR"
 
+CONFIG_DIR="$HOME/.config/github-now-playing"
+CONFIG_FILE="$CONFIG_DIR/config.json"
+if [[ ! -f "$CONFIG_FILE" ]]; then
+  mkdir -p "$CONFIG_DIR"
+  cat > "$CONFIG_FILE" <<'JSON'
+{
+  "theme": "dark",
+  "accent": "#fa233b",
+  "size": "medium",
+  "compact": false,
+  "private": false,
+  "showAlbum": true,
+  "showVisualizer": true,
+  "artworkShape": "rounded",
+  "idleMode": "last-played"
+}
+JSON
+  echo "Wrote default config: $CONFIG_FILE"
+fi
+
 ENV_FILE="$(mktemp)"
 trap 'rm -f "$ENV_FILE"' EXIT
 append_env() {
@@ -62,6 +82,7 @@ launchctl kickstart -k "gui/$(id -u)/$LABEL" 2>/dev/null || true
 echo "Installed: $TARGET"
 echo "Node:      $NODE_BIN"
 echo "Root:      $ROOT"
+echo "Config:    $CONFIG_FILE"
 echo "Logs:      /tmp/applemusic-profile.log (stdout) /tmp/applemusic-profile.err (stderr)"
 echo "Output:    $ROOT/output/now-playing.svg"
 echo

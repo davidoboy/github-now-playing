@@ -5,7 +5,8 @@
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
-const { renderCard, renderIdle, renderLastPlayed } = require("./render-svg.js");
+const { renderCard, renderIdle, renderLastPlayed, renderHidden } = require("./render-svg.js");
+const { loadConfig } = require("./config.js");
 /** @typedef {import("./render-svg.js").Track} Track */
 
 const ROOT = path.resolve(__dirname, "..");
@@ -91,7 +92,18 @@ function loadLastPlayed() {
   }
 }
 
+function renderIdleState(opts) {
+  if (opts.idleMode === "hidden") return renderHidden();
+  if (opts.idleMode === "last-played") {
+    const last = loadLastPlayed();
+    if (last) return renderLastPlayed(last, opts);
+  }
+  return renderIdle(opts);
+}
+
 async function main() {
+  const opts = loadConfig();
+
   let raw;
   try {
     raw = runOsa(TRACK_SCRIPT);
@@ -102,17 +114,16 @@ async function main() {
 
   let svg;
   if (raw === "idle" || raw === "") {
-    const last = loadLastPlayed();
-    svg = last ? renderLastPlayed(last) : renderIdle();
+    svg = renderIdleState(opts);
   } else {
     const parts = raw.split("\t");
     if (parts.length < 3) {
-      svg = renderIdle();
+      svg = renderIdleState(opts);
     } else {
       const [name, artist, album] = parts;
       const track = { name, artist, album, artworkDataUri: loadArtwork() };
       saveLastPlayed(track);
-      svg = renderCard(track);
+      svg = renderCard(track, opts);
     }
   }
 

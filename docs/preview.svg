@@ -1,18 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="404" height="114" viewBox="0 0 404 114" role="img" aria-label="Now playing on Apple Music: Eventually by Tame Impala">
   <defs>
     <clipPath id="artClip"><rect x="8" y="8" width="98" height="98" rx="12"/></clipPath>
-    
     <clipPath id="clip-title"><rect x="122" y="14" width="260" height="22"/></clipPath>
     <clipPath id="clip-artist"><rect x="122" y="36" width="260" height="18"/></clipPath>
     <clipPath id="clip-album"><rect x="122" y="54" width="260" height="16"/></clipPath>
   </defs>
   <style>
     .card { fill: #16161a; stroke: #26262b; }
-    
     .title { fill: #f4f4f6; font: 600 15px -apple-system, "SF Pro Display", system-ui, sans-serif; }
     .artist { fill: #c8c8cf; font: 500 13px -apple-system, "SF Pro Text", system-ui, sans-serif; }
     .album { fill: #8a8a92; font: 400 12px -apple-system, "SF Pro Text", system-ui, sans-serif; }
     .meta { fill: #8a8a92; font: 500 12px -apple-system, "SF Pro Text", system-ui, sans-serif; }
+    .cd-bg { fill: #1a1a1f; }
+    .cd-disc { fill: #26262d; }
+    .cd-hole { fill: #16161a; }
     .vb {
       fill: #fa233b;
       transform-origin: center bottom;

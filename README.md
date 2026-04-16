@@ -59,6 +59,36 @@ You'll need: macOS, Xcode Command Line Tools (`xcode-select --install`), Node, a
 
 The installer bakes `PUSH_URL` and `PUSH_TOKEN` into the launchd plist at `~/Library/LaunchAgents/com.user.applemusic-profile.plist`. Rotating either value means re-running `npm run install-agent`.
 
+## Configuration
+
+The installer writes a default config to `~/.config/github-now-playing/config.json`. Edit it and save — the next track change picks up the new values. No reinstall, no redeploy.
+
+```json
+{
+  "theme": "dark",
+  "accent": "#fa233b",
+  "size": "medium",
+  "compact": false,
+  "private": false,
+  "showAlbum": true,
+  "showVisualizer": true,
+  "artworkShape": "rounded",
+  "idleMode": "last-played"
+}
+```
+
+| Key | Values | Default | Notes |
+|---|---|---|---|
+| `theme` | `dark` / `light` / `auto` | `dark` | `auto` switches via CSS `prefers-color-scheme`. |
+| `accent` | `#rrggbb` | `#fa233b` | Recolors the visualizer. |
+| `size` | `small` / `medium` / `large` | `medium` | 320×88 / 404×114 / 540×144. |
+| `compact` | `true` / `false` | `false` | Small artwork + title only. 360×60. |
+| `private` | `true` / `false` | `false` | Hides title, artist, album, artwork. Shows "Listening to music". |
+| `showAlbum` | `true` / `false` | `true` | Hide the album row. |
+| `showVisualizer` | `true` / `false` | `true` | Hide the animated bars when a track is playing. |
+| `artworkShape` | `rounded` / `square` / `circle` | `rounded` | Clip shape of the artwork slot. |
+| `idleMode` | `last-played` / `card` / `hidden` | `last-played` | `hidden` returns an empty 1×1 SVG so the card disappears from your profile when nothing is playing. |
+
 ## Uninstall
 
 ```sh
@@ -89,4 +119,4 @@ launchctl list | grep com.user.applemusic-profile
 
 If `now-playing.svg` keeps returning the "Waiting for first push…" placeholder, the local agent hasn't posted yet. Check the logs for a `401` (token mismatch between local and Vercel) or a missing `PUSH_URL`.
 
-If artwork is missing but title/artist are fine, the `sips` pipeline failed — the renderer falls back to a music-note glyph.
+If artwork is missing but title/artist are fine, the `sips` pipeline failed — the renderer falls back to a CD disc icon.
