@@ -2,15 +2,11 @@
 
 An SVG card of the currently playing track in Apple Music, for embedding on GitHub profile. Updates within about 2 seconds of a track change and sits at ~0 CPU when nothing is playing.
 
-Reads Apple Music only.
-
 ![preview](docs/preview.svg)
 
 ## How it works
 
-Two halves that meet at `/api/push`:
-
-- A **local macOS agent** subscribes to Music.app's `com.apple.Music.playerInfo` distributed notification. On each change it reads the track via AppleScript, pulls artwork with `sips`, builds an SVG, and POSTs it to the Vercel deployment. Runs under launchd, sleeps on mach-port IPC when idle.
+- A **local macOS agent** subscribes to Apple Music's `com.apple.Music.playerInfo` distributed notification. On each change it reads the track via AppleScript, pulls artwork with `sips`, builds an SVG, and POSTs it to the Vercel deployment. Runs under launchd, sleeps on mach-port IPC when idle.
 - A **Vercel app** accepts the POST, stores the SVG in Vercel Blob, and serves it back from `/now-playing.svg` with a 1-second cache.
 
 ## Put it on your profile
@@ -61,7 +57,7 @@ The installer bakes `PUSH_URL` and `PUSH_TOKEN` into the launchd plist at `~/Lib
 
 ## Configuration
 
-The installer writes a default config to `~/.config/github-now-playing/config.json`. Edit it and save — the next track change picks up the new values. No reinstall, no redeploy.
+The installer writes a default config to `~/.config/github-now-playing/config.json`. The next track change picks up the new values automatically.
 
 ```json
 {
@@ -96,12 +92,6 @@ npm run uninstall-agent
 ```
 
 Stops the watcher and removes the plist. The compiled binary in `bin/` and the `output/` directory are left in place; delete them yourself if you want.
-
-## Scope
-
-- Music.app only, macOS only.
-- SVG is usually 20–30 KB per track. Artwork is downscaled to 250px JPEG. The push endpoint rejects anything over 500 KB.
-- Artwork is inlined as a `data:` URI so the SVG renders standalone on GitHub (external resources get stripped).
 
 ## Troubleshooting
 
