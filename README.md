@@ -1,6 +1,6 @@
 # github-now-playing
 
-An SVG card of the currently playing track in Apple Music, for embedding on GitHub profile. Updates within about 2 seconds of a track change and sits at ~0 CPU when nothing is playing.
+An SVG card of the currently playing track in Apple Music, for embedding on GitHub profile. Updates on track change.
 
 ![preview](docs/preview.svg)
 
